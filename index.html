@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Happy Birthday Sachini! 🎉</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -14,37 +14,37 @@
     }
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%, #050510 100%);
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px 16px;
+      padding: 24px 14px;
     }
     .card {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 28px;
-      padding: 36px 20px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 30px;
+      padding: 34px 18px;
       max-width: 460px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
     }
     .badge {
       display: inline-block;
-      background: rgba(236, 72, 153, 0.2);
-      border: 1px solid rgba(236, 72, 153, 0.4);
+      background: rgba(236, 72, 153, 0.18);
+      border: 1px solid rgba(236, 72, 153, 0.45);
       color: #f472b6;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       padding: 6px 16px;
       border-radius: 50px;
       margin-bottom: 12px;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
     }
     h1 {
@@ -62,94 +62,123 @@
       line-height: 1.1;
       margin-bottom: 16px;
       display: block;
+      filter: drop-shadow(0 2px 10px rgba(251, 113, 133, 0.3));
     }
     
     /* Interactive Gift Box */
     .gift-container {
-      margin: 20px auto;
+      margin: 25px auto;
       cursor: pointer;
       display: inline-block;
-      transition: transform 0.2s ease;
+      transition: transform 0.25s ease;
     }
     .gift-container:hover {
-      transform: scale(1.06);
+      transform: scale(1.08);
     }
     .gift-box-icon {
-      font-size: 76px;
-      animation: pulse 1.4s infinite;
+      font-size: 78px;
+      animation: floatPulse 2s infinite ease-in-out;
       display: inline-block;
+      filter: drop-shadow(0 10px 20px rgba(236, 72, 153, 0.35));
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.08); }
     }
     .tap-hint {
       font-size: 0.85rem;
       color: #cbd5e1;
-      margin-top: 8px;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
     }
 
-    /* Secret Unlocked Content */
+    /* Secret Unlocked Section */
     .hidden-content {
       display: none;
-      animation: fadeIn 0.8s ease forwards;
+      animation: fadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Memory Gallery */
     .memory-heading {
       font-size: 0.95rem;
       font-weight: 600;
       color: #fda4af;
-      margin: 20px 0 12px;
+      margin: 18px 0 14px;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
-    .gallery {
+
+    /* Creative Polaroid Stack Layout */
+    .polaroid-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .polaroid-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
-    .gallery-item {
-      position: relative;
-      border-radius: 14px;
+    .polaroid-card {
+      background: #ffffff;
+      padding: 8px 8px 12px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .polaroid-card:hover {
+      transform: scale(1.03) rotate(0deg) !important;
+      box-shadow: 0 15px 30px rgba(244, 114, 182, 0.4);
+      z-index: 10;
+    }
+    .polaroid-card.tilt-left {
+      transform: rotate(-2.5deg);
+    }
+    .polaroid-card.tilt-right {
+      transform: rotate(2.5deg);
+    }
+    .polaroid-card.landscape {
+      transform: rotate(-0.5deg);
+      padding: 9px 9px 12px;
+    }
+    
+    .polaroid-img-wrapper {
+      width: 100%;
+      border-radius: 6px;
       overflow: hidden;
-      aspect-ratio: 3 / 4;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
-      background: rgba(0, 0, 0, 0.2);
+      background: #111827;
     }
-    .gallery-item img {
+    .polaroid-card.tilt-left .polaroid-img-wrapper,
+    .polaroid-card.tilt-right .polaroid-img-wrapper {
+      aspect-ratio: 4 / 5;
+    }
+    .polaroid-card.landscape .polaroid-img-wrapper {
+      aspect-ratio: 16 / 10;
+    }
+    .polaroid-img-wrapper img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      display: block;
     }
-    .gallery-item:hover img {
-      transform: scale(1.08);
-    }
-    .gallery-tag {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-      background: rgba(15, 23, 42, 0.75);
-      font-size: 0.68rem;
-      padding: 4px 2px;
-      color: #f1f5f9;
-      font-weight: 500;
-      backdrop-filter: blur(4px);
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      color: #334155;
+      font-size: 1.15rem;
+      margin-top: 6px;
+      line-height: 1;
     }
 
-    /* Message Note */
+    /* Message Box */
     .message-box {
       background: rgba(255, 255, 255, 0.05);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px 16px;
-      border: 1px dashed rgba(244, 114, 182, 0.35);
+      border: 1px dashed rgba(244, 114, 182, 0.4);
       font-size: 0.94rem;
       line-height: 1.6;
       color: #e2e8f0;
@@ -165,7 +194,7 @@
 
     .btn-treat {
       display: inline-block;
-      margin-top: 20px;
+      margin-top: 22px;
       background: linear-gradient(135deg, #ec4899, #8b5cf6);
       color: #ffffff;
       font-size: 0.95rem;
@@ -198,19 +227,31 @@
     <!-- Hidden Surprise Section -->
     <div class="hidden-content" id="secretNote">
       
-      <div class="memory-heading">📸 Good Old Memories</div>
-      <div class="gallery">
-        <div class="gallery-item">
-          <img src="photo1.jpg" alt="Memory 1">
-          <div class="gallery-tag">Way Back ✨</div>
+      <div class="memory-heading">✨ Golden Memories ✨</div>
+      
+      <div class="polaroid-gallery">
+        <!-- Two Portrait Cards Side-by-Side -->
+        <div class="polaroid-row">
+          <div class="polaroid-card tilt-left">
+            <div class="polaroid-img-wrapper">
+              <img src="photo1.jpg" alt="Together">
+            </div>
+            <div class="polaroid-caption">Way back! 📸</div>
+          </div>
+          <div class="polaroid-card tilt-right">
+            <div class="polaroid-img-wrapper">
+              <img src="photo2.jpg" alt="Sachini">
+            </div>
+            <div class="polaroid-caption">That smile ✨</div>
+          </div>
         </div>
-        <div class="gallery-item">
-          <img src="photo2.jpg" alt="Memory 2">
-          <div class="gallery-tag">That Smile 🌸</div>
-        </div>
-        <div class="gallery-item">
-          <img src="photo3.jpg" alt="Memory 3">
-          <div class="gallery-tag">Night Vibes 🌙</div>
+
+        <!-- Landscape Card for Night Photo -->
+        <div class="polaroid-card landscape">
+          <div class="polaroid-img-wrapper">
+            <img src="photo3.jpg" alt="Night lights">
+          </div>
+          <div class="polaroid-caption">Night out vibes 🌙💫</div>
         </div>
       </div>
 
@@ -224,7 +265,7 @@
         </ul>
 
         <p style="margin-top: 10px;">
-          Thanks for being one of the best and most genuine friends throughout all these years. Always keep smiling! 🥂
+          Thanks for being one of the best and most genuine friends throughout all these years. Always keep that smile on your face! 🥂
         </p>
       </div>
 
@@ -241,8 +282,8 @@
 
     function triggerConfetti() {
       confetti({
-        particleCount: 80,
-        spread: 70,
+        particleCount: 85,
+        spread: 75,
         origin: { y: 0.6 }
       });
 
