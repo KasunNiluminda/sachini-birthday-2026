@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Happy Birthday Sachini! 🎉</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -14,41 +14,47 @@
     }
     body {
       font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%, #050510 100%);
+      background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #0f172a 60%, #050510 100%);
       color: #f8fafc;
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px 14px;
+      padding: 30px 16px;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      justify-content: center;
     }
     .card {
       background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 30px;
-      padding: 34px 18px;
-      max-width: 460px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 32px;
+      padding: 40px 24px;
       width: 100%;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      transition: all 0.3s ease;
     }
     .badge {
       display: inline-block;
-      background: rgba(236, 72, 153, 0.18);
+      background: rgba(236, 72, 153, 0.16);
       border: 1px solid rgba(236, 72, 153, 0.45);
       color: #f472b6;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 6px 16px;
+      padding: 7px 18px;
       border-radius: 50px;
       margin-bottom: 12px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
     }
     h1 {
-      font-size: 2.1rem;
+      font-size: clamp(2rem, 5vw, 2.5rem);
       font-weight: 700;
       margin-bottom: 4px;
       background: linear-gradient(90deg, #f472b6, #fb7185, #c084fc);
@@ -57,82 +63,85 @@
     }
     .cursive-name {
       font-family: 'Sacramento', cursive;
-      font-size: 3.4rem;
+      font-size: clamp(3.2rem, 8vw, 4.2rem);
       color: #fb7185;
       line-height: 1.1;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       display: block;
-      filter: drop-shadow(0 2px 10px rgba(251, 113, 133, 0.3));
+      filter: drop-shadow(0 4px 12px rgba(251, 113, 133, 0.35));
     }
     
     /* Interactive Gift Box */
     .gift-container {
-      margin: 25px auto;
+      margin: 25px auto 10px;
       cursor: pointer;
       display: inline-block;
       transition: transform 0.25s ease;
+      user-select: none;
     }
     .gift-container:hover {
       transform: scale(1.08);
     }
     .gift-box-icon {
-      font-size: 78px;
+      font-size: 80px;
       animation: floatPulse 2s infinite ease-in-out;
       display: inline-block;
-      filter: drop-shadow(0 10px 20px rgba(236, 72, 153, 0.35));
+      filter: drop-shadow(0 12px 25px rgba(236, 72, 153, 0.4));
     }
     @keyframes floatPulse {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-8px) scale(1.08); }
+      50% { transform: translateY(-8px) scale(1.07); }
     }
     .tap-hint {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: #cbd5e1;
-      margin-top: 10px;
+      margin-top: 12px;
       letter-spacing: 0.5px;
+      font-weight: 500;
     }
 
-    /* Secret Unlocked Section */
+    /* Secret Content */
     .hidden-content {
       display: none;
-      animation: fadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      margin-top: 10px;
     }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .memory-heading {
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 600;
       color: #fda4af;
-      margin: 18px 0 14px;
+      margin: 20px 0 16px;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
     }
 
-    /* Creative Polaroid Stack Layout */
+    /* Polaroid Layout */
     .polaroid-gallery {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-bottom: 22px;
+      gap: 16px;
+      margin-bottom: 24px;
     }
     .polaroid-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 14px;
     }
     .polaroid-card {
       background: #ffffff;
-      padding: 8px 8px 12px;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      padding: 10px 10px 14px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .polaroid-card:hover {
       transform: scale(1.03) rotate(0deg) !important;
-      box-shadow: 0 15px 30px rgba(244, 114, 182, 0.4);
+      box-shadow: 0 16px 36px rgba(244, 114, 182, 0.45);
       z-index: 10;
     }
     .polaroid-card.tilt-left {
@@ -143,12 +152,12 @@
     }
     .polaroid-card.landscape {
       transform: rotate(-0.5deg);
-      padding: 9px 9px 12px;
+      padding: 12px 12px 16px;
     }
     
     .polaroid-img-wrapper {
       width: 100%;
-      border-radius: 6px;
+      border-radius: 8px;
       overflow: hidden;
       background: #111827;
     }
@@ -158,6 +167,7 @@
     }
     .polaroid-card.landscape .polaroid-img-wrapper {
       aspect-ratio: 16 / 10;
+      max-height: 280px;
     }
     .polaroid-img-wrapper img {
       width: 100%;
@@ -168,8 +178,8 @@
     .polaroid-caption {
       font-family: 'Caveat', cursive;
       color: #334155;
-      font-size: 1.15rem;
-      margin-top: 6px;
+      font-size: 1.25rem;
+      margin-top: 8px;
       line-height: 1;
     }
 
@@ -177,31 +187,31 @@
     .message-box {
       background: rgba(255, 255, 255, 0.05);
       border-radius: 20px;
-      padding: 18px 16px;
-      border: 1px dashed rgba(244, 114, 182, 0.4);
-      font-size: 0.94rem;
-      line-height: 1.6;
+      padding: 22px 20px;
+      border: 1px dashed rgba(244, 114, 182, 0.45);
+      font-size: 0.96rem;
+      line-height: 1.65;
       color: #e2e8f0;
       text-align: left;
     }
     .wish-list {
-      margin: 12px 0 10px;
-      padding-left: 18px;
+      margin: 14px 0 12px;
+      padding-left: 20px;
     }
     .wish-list li {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .btn-treat {
       display: inline-block;
-      margin-top: 22px;
+      margin-top: 24px;
       background: linear-gradient(135deg, #ec4899, #8b5cf6);
       color: #ffffff;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 600;
-      padding: 12px 28px;
+      padding: 13px 32px;
       border-radius: 50px;
-      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.4);
       border: none;
       cursor: pointer;
       transition: transform 0.15s ease, opacity 0.2s;
@@ -209,98 +219,123 @@
     .btn-treat:active {
       transform: scale(0.96);
     }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 48px 36px;
+      }
+      .polaroid-gallery {
+        gap: 20px;
+      }
+      .polaroid-row {
+        gap: 20px;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <div class="badge">Special Day ✨</div>
-    <h1>Happy Birthday</h1>
-    <span class="cursive-name">Sachini</span>
+  <div class="wrapper">
+    <div class="card">
+      <div class="badge">Special Day ✨</div>
+      <h1>Happy Birthday</h1>
+      <span class="cursive-name">Sachini</span>
 
-    <!-- Interactive Gift Box -->
-    <div class="gift-container" id="giftBox" onclick="openGift()">
-      <div class="gift-box-icon">🎁</div>
-      <div class="tap-hint">Tap to open your birthday surprise!</div>
-    </div>
-
-    <!-- Hidden Surprise Section -->
-    <div class="hidden-content" id="secretNote">
-      
-      <div class="memory-heading">✨ Golden Memories ✨</div>
-      
-      <div class="polaroid-gallery">
-        <!-- Two Portrait Cards Side-by-Side -->
-        <div class="polaroid-row">
-          <div class="polaroid-card tilt-left">
-            <div class="polaroid-img-wrapper">
-              <img src="photo1.jpg" alt="Together">
-            </div>
-            <div class="polaroid-caption">Way back! 📸</div>
-          </div>
-          <div class="polaroid-card tilt-right">
-            <div class="polaroid-img-wrapper">
-              <img src="photo2.jpg" alt="Sachini">
-            </div>
-            <div class="polaroid-caption">That smile ✨</div>
-          </div>
-        </div>
-
-        <!-- Landscape Card for Night Photo -->
-        <div class="polaroid-card landscape">
-          <div class="polaroid-img-wrapper">
-            <img src="photo3.jpg" alt="Night lights">
-          </div>
-          <div class="polaroid-caption">Night out vibes 🌙💫</div>
-        </div>
+      <!-- Interactive Gift Box -->
+      <div class="gift-container" id="giftBox" onclick="openGift()">
+        <div class="gift-box-icon">🎁</div>
+        <div class="tap-hint">Tap to open your birthday surprise!</div>
       </div>
 
-      <div class="message-box">
-        <p>Wishing you the happiest birthday full of smiles, good memories, and success! 🌸</p>
+      <!-- Hidden Surprise Section -->
+      <div class="hidden-content" id="secretNote">
         
-        <ul class="wish-list">
-          <li>✨ May all your biggest dreams turn into reality</li>
-          <li>🎂 Good health, endless joy & peace</li>
-          <li>🍕 Pending birthday treat eka hambunama set wemu!</li>
-        </ul>
+        <div class="memory-heading">✨ Golden Memories ✨</div>
+        
+        <div class="polaroid-gallery">
+          <div class="polaroid-row">
+            <div class="polaroid-card tilt-left">
+              <div class="polaroid-img-wrapper">
+                <img src="photo1.jpg" alt="Together">
+              </div>
+              <div class="polaroid-caption">Way back! 📸</div>
+            </div>
+            <div class="polaroid-card tilt-right">
+              <div class="polaroid-img-wrapper">
+                <img src="photo2.jpg" alt="Sachini">
+              </div>
+              <div class="polaroid-caption">That smile ✨</div>
+            </div>
+          </div>
 
-        <p style="margin-top: 10px;">
-          Thanks for being one of the best and most genuine friends throughout all these years. Always keep that smile on your face! 🥂
-        </p>
+          <div class="polaroid-card landscape">
+            <div class="polaroid-img-wrapper">
+              <img src="photo3.jpg" alt="Night lights">
+            </div>
+            <div class="polaroid-caption">Night out vibes 🌙💫</div>
+          </div>
+        </div>
+
+        <div class="message-box">
+          <p>Wishing you the happiest birthday full of smiles, good memories, and success! 🌸</p>
+          
+          <ul class="wish-list">
+            <li>✨ May all your biggest dreams turn into reality</li>
+            <li>🎂 Good health, endless joy & peace</li>
+            <li>🍰 May this year bring endless laughter, great memories & big wins!</li>
+          </ul>
+
+          <p style="margin-top: 12px;">
+            Thanks for being one of the best and most genuine friends throughout all these years. Always keep that smile on your face! 🥂
+          </p>
+        </div>
+
+        <button class="btn-treat" onclick="celebrateAgain()">Confetti Blast 🎊</button>
       </div>
-
-      <button class="btn-treat" onclick="celebrateAgain()">Confetti Blast 🎊</button>
     </div>
   </div>
 
   <script>
+    let blastInterval = null;
+
     function openGift() {
       document.getElementById('giftBox').style.display = 'none';
       document.getElementById('secretNote').style.display = 'block';
+
+      // First blast instantly
       triggerConfetti();
+
+      // Run blast every 5 seconds continuously
+      if (!blastInterval) {
+        blastInterval = setInterval(() => {
+          triggerConfetti();
+        }, 5000);
+      }
     }
 
     function triggerConfetti() {
+      // Classic center pop
       confetti({
         particleCount: 85,
         spread: 75,
         origin: { y: 0.6 }
       });
 
+      // Side angle bursts
       setTimeout(() => {
         confetti({
           particleCount: 50,
           angle: 60,
-          spread: 55,
-          origin: { x: 0 }
+          spread: 60,
+          origin: { x: 0, y: 0.7 }
         });
         confetti({
           particleCount: 50,
           angle: 120,
-          spread: 55,
-          origin: { x: 1 }
+          spread: 60,
+          origin: { x: 1, y: 0.7 }
         });
-      }, 250);
+      }, 200);
     }
 
     function celebrateAgain() {
